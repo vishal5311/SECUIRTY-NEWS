@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+:root {
+  --bg-outer: #292524;
+  --bg-paper: #f4f1ea;
+  --ink-primary: #1c1917;
+  --ink-secondary: #44403c;
+  --ink-muted: #78716c;
+  --rule-dark: #292524;
+  --rule-light: #d6d3d1;
+}
+
+@theme inline {
+  --color-background: var(--bg-paper);
+  --color-foreground: var(--ink-primary);
+  --font-masthead: var(--font-cinzel), Georgia, serif;
+  --font-headline: var(--font-playfair), Georgia, serif;
+  --font-body: var(--font-old-standard), Georgia, serif;
+  --font-typewriter: var(--font-special-elite), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--bg-outer);
+  color: var(--ink-primary);
+  font-family: var(--font-old-standard), Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Paper Texture */
+.bg-paper {
+  background-color: #f4f1ea;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+}
+
+.font-masthead {
+  font-family: var(--font-cinzel), Georgia, serif;
+}
+
+.font-headline {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.font-body {
+  font-family: var(--font-old-standard), Georgia, serif;
+}
+
+.font-typewriter {
+  font-family: var(--font-special-elite), ui-monospace, monospace;
+}
+
+/* Custom Justification for Newspaper columns */
+.text-justify-newspaper {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+/* Image Filters for Vintage Look */
+.img-vintage {
+  filter: grayscale(100%) sepia(20%) contrast(1.1);
+  mix-blend-mode: multiply;
+}
+
+/* Vertical separator line */
+.vertical-separator {
+  position: relative;
+}
+
+.vertical-separator::after {
+  content: "";
+  position: absolute;
+  right: -1rem;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: #d4d4d4;
+}
+
+@media (max-width: 1024px) {
+  .vertical-separator::after {
+    display: none;
+  }
+}
+
+/* Ticker animation */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 44s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
